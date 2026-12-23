@@ -63,6 +63,6 @@ Dia sem venda devolve zero.
 ## Limitações conhecidas
 
 - A fila padrão não garante ordem. Se o cancelamento chegar antes da criação, a receita fica errada até a outra mensagem chegar.
-- Mensagem na DLQ precisa ser reprocessada na mão.
+- Se o banco ficar fora por mais de um minuto e meio, mensagens boas também falham 3 vezes e vão para a DLQ. Devolvê-las para a fila é seguro, porque evento repetido não soma, mas hoje isso é feito na mão.
 - `eventos_processados` cresce sem limpeza.
 - O endpoint não tem autenticação. Isso fica para o futuro gateway.
